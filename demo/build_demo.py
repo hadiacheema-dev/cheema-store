@@ -16,6 +16,7 @@ from uuid import uuid4
 
 parser = argparse.ArgumentParser(description="Build the demo store")
 parser.add_argument("--days", type=int, default=30, choices=range(3, 366), metavar="3-365")
+parser.add_argument("--until", metavar="YYYY-MM-DDTHH:MM", help="last moment of trading, Pakistan time (default: now)")
 parser.add_argument("--replace", action="store_true", help="replace an existing demo store")
 options = parser.parse_args()
 
@@ -27,7 +28,7 @@ if FINAL.exists() and not options.replace:
     sys.exit("demo/data/store.db already exists. Use --replace to build a new one.")
 TARGET.unlink(missing_ok=True)
 PAKISTAN = timezone(timedelta(hours=5))
-NOW = datetime.now(PAKISTAN)
+NOW = datetime.fromisoformat(options.until).replace(tzinfo=PAKISTAN) if options.until else datetime.now(PAKISTAN)
 TODAY = NOW.date()
 FIRST = TODAY - timedelta(days=options.days)
 RISE_DAY = FIRST + timedelta(days=options.days // 2)

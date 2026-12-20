@@ -205,3 +205,8 @@ body { background:#eef3f8; }
 .employee-login .language-control > span { display:none; }
 
 .simple-list .message-done { flex:none; width:auto; min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:12px; background:#f1f4f7; color:var(--ink); font:600 16px/1.2 inherit; font-family:inherit; cursor:pointer; }
+
+.demo-choices { display:grid; gap:12px; margin:16px 0; }
+.demo-choices .primary-btn { display:grid; gap:4px; width:100%; min-height:76px; font-size:20px; }
+.demo-choices .primary-btn small { color:inherit; font-size:15px; font-weight:400; }
+.demo-choices .demo-staff { background:var(--sale); border-color:var(--sale); }

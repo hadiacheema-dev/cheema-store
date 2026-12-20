@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: cheema-store
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /demo/info
+    autoDeployTrigger: commit

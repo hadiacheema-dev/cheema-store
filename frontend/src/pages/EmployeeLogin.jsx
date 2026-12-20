@@ -1,19 +1,39 @@
 // text-localized
 import {T} from "../ui/Language";
 import TrainingIndicator from "../components/TrainingIndicator";
-import {Link,useLocation} from "react-router-dom";
+import {Link,useLocation,useNavigate} from "react-router-dom";
 import "./PortalLogin.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { business } from "../business";
 import api from "../services/api";
 import {LanguageSelect} from "../ui/Language";
 
 export default function EmployeeLogin({ employee, training, onLogin, onLogout, portal = "staff" }) {
   const location=useLocation();
+  const navigate=useNavigate();
   const [fields, setFields] = useState({ username: "", password: "", current_password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const changing = Boolean(employee);
+  // Only the public demo website answers this. Everywhere else people sign in with a password.
+  const [visitor, setVisitor] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get("/demo/info", { signal: controller.signal, timeout: 20000 }).then(({ data }) => setVisitor(data?.online_demo === true)).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  async function tryAs(who) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.post(`/demo/login/${who}`, null, { timeout: 30000 });
+      navigate(`/${who}/login`, { replace: true });
+      onLogin(data);
+    }
+    catch (failure) { setError(failure.response?.data?.error?.message || "Cannot connect to the local store system."); }
+    finally { setBusy(false); }
+  }
   const change = event => setFields(previous => ({ ...previous, [event.target.name]: event.target.value }));
 
   async function submit(event) {
@@ -39,6 +59,23 @@ export default function EmployeeLogin({ employee, training, onLogin, onLogout, p
     }
   }
 
+  if (visitor && !changing) return (
+    <main className={`employee-login portal-login portal-${portal}`}>
+      <div className="panel employee-form">
+        <LanguageSelect/>
+        <TrainingIndicator/>
+        <h1>{business.name}</h1>
+        <p lang="ur" dir="rtl" className="business-urdu">{business.nameUrdu}</p>
+        <p><T>This is a demo. Try anything: the sample records reset every day.</T></p>
+        {error && <p className="error" role="alert"><T>{error}</T></p>}
+        <div className="demo-choices">
+          <button type="button" className="primary-btn" disabled={busy} onClick={() => tryAs("owner")}><T>Try as owner</T><small><T>Sales, profit, stock and reports</T></small></button>
+          <button type="button" className="primary-btn demo-staff" disabled={busy} onClick={() => tryAs("staff")}><T>Try as staff</T><small><T>Make a sale and print a receipt</T></small></button>
+        </div>
+        <p><small><T>Other visitors can see what you type, so please do not enter real names or phone numbers.</T></small></p>
+      </div>
+    </main>
+  );
   return (
     <main className={`employee-login portal-login portal-${portal}`}>
       <form className="panel employee-form" onSubmit={submit}>

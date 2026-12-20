@@ -19,14 +19,14 @@ const attention=[
   ["Transfers awaiting receipt","branch transfers on the way","/branch-transfers"],
 ];
 
-function attentionRows(data){
+function attentionRows(data,sample){
   const rows=attention.flatMap(([metric,label,to])=>{
     const found=data.operations.filter(row=>row.section==="Attention"&&row.metric===metric&&Number(row.value)>0);
     if(!found.length)return [];
     const total=found.reduce((sum,row)=>sum+Number(row.value),0);
     return [{label,to,amount:found[0].unit==="paisa"?rsPaisa(total):total,branches:found.map(row=>row.branch)}];
   });
-  if(data.operations.some(row=>row.branch==="System"))rows.push({label:"Backup needs checking",to:"/backup-recovery",amount:"",branches:[]});
+  if(!sample&&data.operations.some(row=>row.branch==="System"))rows.push({label:"Backup needs checking",to:"/backup-recovery",amount:"",branches:[]});
   return rows;
 }
 
@@ -58,7 +58,7 @@ export default function Home(){
 
   const current=loaded?.scope===scope?loaded:null;
   const data=current?.data, today=data?.summary, before=data?.previous.summary;
-  const alerts=data?attentionRows(data):[];
+  const alerts=data?attentionRows(data,owner.training):[];
   function finish(id){
     api.post(`/voice/messages/${id}/done`,null,{timeout:10000}).then(()=>setMessages(list=>list.filter(item=>item.id!==id))).catch(failure=>setError(failureText(failure)));
   }

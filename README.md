@@ -50,6 +50,13 @@ The first start builds 30 days of sample trading, which takes a few minutes. It 
 
 Voice help needs Chrome or Edge with the microphone allowed. The browser may send speech to its own online service to turn it into text. You can type the same requests instead.
 
+
+### Online demo
+
+`Dockerfile` and `render.yaml` put the sample store on the web as one site. Visitors press **Try as owner** or **Try as staff**, with no password. The sample records start again every day and whenever the site wakes up, and their dates move so the shop always looks open today. Passwords, staff accounts, backups and file uploads are switched off there.
+
+To try it on your own computer, build the screens once with `npm run build -- --mode windows` inside `frontend`, then run `backend/venv/Scripts/python demo/online.py` and open http://127.0.0.1:10000.
+
 ## Tests
 
 ```powershell
