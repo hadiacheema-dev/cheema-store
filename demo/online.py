@@ -1,6 +1,7 @@
 """Run the public demo website and give it fresh sample records every day.
 
-Settings: PORT (default 10000) and the website's address, from DEMO_URL or the one Render provides.
+Settings: PORT (default 10000). DEMO_PUBLIC=1, set in the Dockerfile, means a web host is serving it
+over https. DEMO_URL is optional and limits the site to that one address.
 """
 import os
 import signal
@@ -17,16 +18,16 @@ sys.path.insert(0, str(HERE))
 from sample import PAKISTAN, unpack
 
 PORT = os.environ.get("PORT", "10000")
-name = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-ADDRESS = (os.environ.get("DEMO_URL") or os.environ.get("RENDER_EXTERNAL_URL") or (f"https://{name}" if name else f"http://127.0.0.1:{PORT}")).rstrip("/")
+PUBLIC = os.environ.get("DEMO_PUBLIC") == "1"
+ADDRESS = (os.environ.get("DEMO_URL") or ("" if PUBLIC else f"http://127.0.0.1:{PORT}")).rstrip("/")
 DATA = Path(os.environ.get("DEMO_DATA") or tempfile.mkdtemp(prefix="store-demo-"))
 LARGEST = 150 * 1024 * 1024
 store = DATA / "store.db"
 settings = {**os.environ, "UTILITY_STORE_DB_PATH": str(store), "UTILITY_BACKUP_CONTROL_DIR": str(DATA / "control"),
             "UTILITY_BACKUP_DIRECTORY": str(DATA / "backups"), "UTILITY_SYNC_URL": "", "UTILITY_SYNC_DEVICE_TOKEN": "",
             # The host's own front door adds the visitor's address and says whether the connection was secure.
-            "FORWARDED_ALLOW_IPS": "*" if ADDRESS.startswith("https") else "127.0.0.1",
-            "UTILITY_STORE_WEB_ORIGINS": ADDRESS, "DEMO_HOSTS": f"{urlsplit(ADDRESS).hostname},127.0.0.1,localhost"}
+            "FORWARDED_ALLOW_IPS": "*" if PUBLIC else "127.0.0.1",
+            "UTILITY_STORE_WEB_ORIGINS": ADDRESS, "DEMO_HOSTS": f"{urlsplit(ADDRESS).hostname},127.0.0.1,localhost" if ADDRESS else "*"}
 
 
 def next_reset():
@@ -48,7 +49,7 @@ try:
             server.terminate()
             server.wait(30)
         print("Sample trading up to", unpack(store), flush=True)
-        server = subprocess.Popen([sys.executable, "-m", "uvicorn", "online_app:application", "--app-dir", str(HERE), "--host", "0.0.0.0" if ADDRESS.startswith("https") else "127.0.0.1",
+        server = subprocess.Popen([sys.executable, "-m", "uvicorn", "online_app:application", "--app-dir", str(HERE), "--host", "0.0.0.0" if PUBLIC else "127.0.0.1",
                                    "--port", PORT, "--proxy-headers",
                                    "--no-access-log", "--no-server-header"], env=settings)
         until = next_reset()

@@ -17,4 +17,6 @@ COPY demo/ demo/
 COPY --from=screens /app/frontend/dist frontend/dist
 RUN useradd --create-home demo
 USER demo
+ENV DEMO_PUBLIC=1 PORT=10000
+EXPOSE 10000
 CMD ["python", "demo/online.py"]

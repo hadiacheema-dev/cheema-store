@@ -66,6 +66,11 @@ class VisitorLimits:
                            + [(name.lower().encode(), value.encode()) for name, value in HEADERS.items()]}
             await send(message)
 
+        # A request from this site's own pages names the same address twice. Any other website is still refused.
+        sent = dict(scope["headers"])
+        if sent.get(b"origin") == b"https://" + sent.get(b"host", b"") and scope["scheme"] == "https":
+            scope = {**scope, "headers": [item for item in scope["headers"] if item[0] != b"origin"]}
+
         path, writing = scope["path"].rstrip("/"), scope["method"] not in ("GET", "HEAD", "OPTIONS")
         refusal = None
         if under(path, HIDDEN):
