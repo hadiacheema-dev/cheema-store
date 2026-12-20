@@ -4,6 +4,8 @@ A shop management system for a family flour mill and grocery store: sales, stock
 
 I built this as a practice project, starting from a real problem: my father found the first version too complicated. This version has fewer buttons, bigger text and one clear job per screen. It runs on made-up sample data and is not used in a live shop.
 
+**[Try the live demo](https://hadiacheema.pythonanywhere.com)**: press **Try as owner** or **Try as staff**. No password needed, and the sample records reset every day.
+
 ![Owner home screen](docs/screenshots/home.png)
 
 ## What it does
