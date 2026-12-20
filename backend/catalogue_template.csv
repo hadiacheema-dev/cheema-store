@@ -1,0 +1,87 @@
+﻿name,name_urdu,category,product_type,brand,unit,pack_size,pack_unit,barcode,purchase_price,selling_price,opening_stock,minimum_stock,verification_status,existing_product_id,review_existing_id
+Wheat,گندم,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,1
+Chakki Atta,چکی کا آٹا,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,2
+Fine Atta,باریک آٹا,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,4
+Besan,بیسن,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Makai Atta,مکئی کا آٹا,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Multigrain Atta,ملے جلے اناج کا آٹا,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Jau Atta,جو کا آٹا,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Maida,میدہ,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Sooji,سوجی,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Chokar,چوکر,Chakki and Flour,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,3
+Super Basmati Rice,سپر باسمتی چاول,Rice,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,6
+1121 Basmati Rice,۱۱۲۱ باسمتی چاول,Rice,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,6
+Broken Rice,ٹوٹا چاول,Rice,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Daal Chana,دال چنا,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,7
+Daal Masoor,دال مسور,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,8
+Daal Moong,دال مونگ,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,9
+Daal Mash,دال ماش,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+White Chana,سفید چنا,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,10
+Black Chana,کالا چنا,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Lobia,لوبیا,Pulses,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Sabut Lal Mirch,ثابت لال مرچ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Sabut Dhania,ثابت دھنیا,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+White Zeera,سفید زیرہ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Black Zeera,کالا زیرہ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Kali Mirch,کالی مرچ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Laung,لونگ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Darchini,دار چینی,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Small Elaichi,چھوٹی الائچی,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Large Elaichi,بڑی الائچی,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Ajwain,اجوائن,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Saunf,سونف,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Kalonji,کلونجی,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Tez Patta,تیز پات,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Methi Dana,میتھی دانہ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Anardana,انار دانہ,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Badiyan,بادیان,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Jaifal,جائفل,Whole Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Lal Mirch Powder,پسی ہوئی لال مرچ,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Haldi Powder,پسی ہوئی ہلدی,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Dhania Powder,پسا ہوا دھنیا,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Zeera Powder,پسا ہوا زیرہ,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Kali Mirch Powder,پسی ہوئی کالی مرچ,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Garam Masala,گرم مصالحہ,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Dara Mirch,دڑا مرچ,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Darchini Powder,پسی ہوئی دار چینی,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Saunf Powder,پسی ہوئی سونف,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Ajwain Powder,پسی ہوئی اجوائن,Ground Spices,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Shan Biryani Masala,شان بریانی مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Bombay Biryani Masala,شان بمبئی بریانی مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Chicken Masala,شان چکن مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Karahi Masala,شان کڑاہی مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Qorma Masala,شان قورمہ مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Nihari Masala,شان نہاری مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Haleem Masala,شان حلیم مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Tikka Masala,شان تکہ مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Tandoori Masala,شان تندوری مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Chaat Masala,شان چاٹ مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Pulao Masala,شان پلاؤ مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Shan Achar Gosht Masala,شان اچار گوشت مصالحہ,Packaged Masala,PACKAGED,Shan,packet,,,,,,,,PENDING,,
+Dalda Cooking Oil 1L,ڈالڈا کوکنگ آئل ۱ لیٹر,Oil and Ghee,PACKAGED,Dalda,bottle,1,litre,,,,,,PENDING,,11
+Dalda Cooking Oil 5L,ڈالڈا کوکنگ آئل ۵ لیٹر,Oil and Ghee,PACKAGED,Dalda,bottle,5,litre,,,,,,PENDING,,
+Sunflower Oil 1L,سورج مکھی کا تیل ۱ لیٹر,Oil and Ghee,PACKAGED,,bottle,1,litre,,,,,,PENDING,,11
+Sunflower Oil 5L,سورج مکھی کا تیل ۵ لیٹر,Oil and Ghee,PACKAGED,,bottle,5,litre,,,,,,PENDING,,
+Dalda Banaspati 1kg,ڈالڈا بناسپتی ۱ کلو,Oil and Ghee,PACKAGED,Dalda,packet,1,kg,,,,,,PENDING,,12
+Loose Cooking Oil,کھلا کوکنگ آئل,Oil and Ghee,WEIGHT_OR_VOLUME,,litre,,,,,,,,PENDING,,11
+Loose Ghee,کھلا گھی,Oil and Ghee,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,12
+Desi Ghee,دیسی گھی,Oil and Ghee,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Almonds,بادام,Dry Fruits,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Walnut Kernels,اخروٹ کی گری,Dry Fruits,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Cashews,کاجو,Dry Fruits,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Pistachios,پستہ,Dry Fruits,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Raisins,کشمش,Dry Fruits,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Loose Tea Variety 1,کھلی چائے قسم ۱,Tea,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,14
+Loose Tea Variety 2,کھلی چائے قسم ۲,Tea,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,14
+Sugar,چینی,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,5
+Gur,گڑ,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Shakkar,شکر,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Salt,نمک,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,13
+Mixed Achar,مکس اچار,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Mango Achar,آم کا اچار,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Lemon Achar,لیموں کا اچار,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Green Chilli Achar,ہری مرچ کا اچار,Other Products,WEIGHT_OR_VOLUME,,kg,,,,,,,,PENDING,,
+Customer Wheat Grinding,گندم کی پسائی,Chakki Services,SERVICE,,kg,,,,,,,,PENDING,,
+Customer Maize Grinding,مکئی کی پسائی,Chakki Services,SERVICE,,kg,,,,,,,,PENDING,,
+Customer Spice Grinding,مصالحے کی پسائی,Chakki Services,SERVICE,,kg,,,,,,,,PENDING,,
+Customer Besan Grinding,بیسن کی پسائی,Chakki Services,SERVICE,,kg,,,,,,,,PENDING,,

@@ -1,0 +1,15 @@
+.purchase-page { display: grid; gap: 1rem; }
+.purchase-page fieldset { min-width: 0; margin-block: .75rem; padding: .75rem; border: 1px solid #cbd5e1; border-radius: .45rem; }
+.purchase-page legend { font-weight: 700; }
+.purchase-fields { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); align-items: end; }
+.purchase-page label { display: grid; gap: .3rem; }
+.purchase-page input:not([type="checkbox"]), .purchase-page select { width: 100%; min-height: 2.5rem; }
+.purchase-page li { margin-block: .45rem; }
+.purchase-table { overflow: auto; }
+.purchase-table table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.purchase-table th,.purchase-table td { text-align: start; border-bottom: 1px solid #cbd5e1; padding: .5rem; }
+@media print {
+  body:has(.purchase-print) :is(.sidebar,.navbar,.sidebar-scrim),
+  .purchase-page:has(.purchase-print) > :not(.purchase-detail),
+  .purchase-detail:has(.purchase-print) > :not(.purchase-print) { display: none; }
+}

@@ -1,0 +1,31 @@
+﻿.pricing-description { color: var(--muted); margin-bottom: 16px; }
+.pricing-barcode { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 0 20px 8px; }
+.pricing-barcode label { display: grid; gap: 6px; font-size: .89rem; font-weight: 700; }
+.pricing-barcode input { border: 1px solid #bdcdca; border-radius: 7px; min-height: 44px; padding: 8px; font-size: 1rem; max-width: 100%; }
+.pricing-panel > .inv-notice { margin-inline: 20px; }
+.pricing-table :is(th,td) { padding: 9px 8px; vertical-align: middle; }
+.pricing-table th { background: #f0f6f4; color: #40565a; }
+.pricing-table small { display: block; color: var(--muted); margin-top: 3px; }
+.pricing-product { display: flex; gap: 6px; align-items: start; overflow-wrap: anywhere; }
+.pricing-product input, .pricing-checkbox input { width: 17px; height: 17px; flex: none; }
+.pricing-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.pricing-actions button { min-height: 34px; padding: 4px 7px; font-size: .8rem; }
+.pricing-warning { display: block; background: #fce8e6; color: #8a2e27; padding: 4px 6px; border-radius: 5px; margin-top: 5px; }
+.pricing-dialog[open] { display: flex; flex-direction: column; }
+.pricing-dialog form { min-height: 0; }
+.pricing-edit-row { padding: 9px 0 14px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pricing-edit-row > strong { display: block; margin-bottom: 8px; }
+.pricing-review { margin: 0; display: grid; gap: 5px; }
+.pricing-review > div { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+.pricing-review dd { margin: 0; font-weight: 700; }
+.pricing-source { grid-column: 1 / -1; }
+.pricing-checkbox { display: flex; gap: 6px; align-items: center; margin-top: 10px; }
+@container (max-width: 900px) {
+  .pricing-table, .pricing-table tbody { display: block; }
+  .pricing-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .pricing-table tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 14px; border-top: 1px solid var(--line); padding: 12px; }
+  .pricing-table td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .pricing-table td:first-child, .pricing-table td:last-child { grid-column: 1 / -1; }
+  .pricing-table td:not(:first-child,:last-child)::before { display: block; content: attr(data-label); font-size: .78rem; color: var(--muted); margin-bottom: 3px; }
+  .pricing-actions button { min-height: 42px; }
+}

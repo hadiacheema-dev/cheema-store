@@ -1,0 +1,62 @@
+{
+    servers {
+        timeouts {
+            read_header 10s
+            read_body 3m
+            idle 2m
+        }
+    }
+}
+
+# Replace the hostname only on the explicitly authorized host.
+owner.example.invalid {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        X-Frame-Options "DENY"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+    }
+
+    request_body {
+        max_size 16777216
+    }
+
+    @localAdmin path /admin /admin/*
+    handle @localAdmin {
+        respond 404
+    }
+
+    handle /health {
+        reverse_proxy 127.0.0.1:8242 {
+            header_up X-Sync-Protocol 1
+        }
+    }
+
+    @entry path /
+    redir @entry /central-owner 302
+
+    @portal path /central-owner /central-owner/*
+    handle @portal {
+        root * /opt/cheema/current/frontend/dist
+        rewrite * /index.html
+        header Cache-Control "no-cache"
+        file_server
+    }
+
+    handle /assets/* {
+        root * /opt/cheema/current/frontend/dist
+        file_server
+    }
+
+    handle /favicon.svg {
+        root * /opt/cheema/current/frontend/dist
+        file_server
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8242
+    }
+}

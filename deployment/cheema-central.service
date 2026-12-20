@@ -1,0 +1,32 @@
+[Unit]
+Description=Cheema central synchronization and owner API
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=cheema
+Group=cheema
+WorkingDirectory=/opt/cheema/current/backend
+EnvironmentFile=/etc/cheema/central.env
+LoadCredential=central-admin:/etc/cheema/credentials/central-admin
+# A missing volume must never silently initialize an empty store.
+ExecStartPre=/usr/bin/test -s ${UTILITY_SYNC_CENTRAL_DB}
+LimitCORE=0
+LogNamespace=cheema
+LoadCredential=backup-wrap:/etc/cheema/credentials/backup-wrap
+ExecStart=/opt/cheema/current/venv/bin/python -B -m uvicorn central_sync:factory --factory --host 127.0.0.1 --port 8242 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --limit-concurrency 24 --no-access-log
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=45s
+StateDirectory=cheema
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

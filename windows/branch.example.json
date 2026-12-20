@@ -1,0 +1,6 @@
+{
+  "branch": "PF",
+  "port": 8765,
+  "backup_directory": "C:/Users/WindowsUser/AppData/Local/CheemaStore/PF/data/backups",
+  "sync_url": ""
+}

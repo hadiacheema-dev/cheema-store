@@ -1,0 +1,35 @@
+.hardware-page { max-width: 1200px; margin-inline: auto; display: grid; gap: 14px; }
+.hardware-heading, .hardware-preview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hardware-heading p { margin: 0; color: #526774; }
+.hardware-panel { display: grid; gap: 12px; padding: 16px; border: 1px solid #d5dfdc; border-radius: 10px; background: #fff; }
+.hardware-panel h2 { margin: 0; }
+.hardware-panel label { display: grid; gap: 6px; font-weight: 700; }
+.hardware-panel input:not([type="checkbox"]), .hardware-panel select { min-height: 42px; padding: 7px; border: 1px solid #bdcdca; border-radius: 7px; }
+.hardware-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
+.hardware-fields > span { display: flex; align-items: center; gap: 7px; min-height: 42px; }
+.hardware-fields > span input { min-height: 0; }
+.hardware-error { color: #a11; }
+.hardware-notice { color: #145b47; }
+.hardware-receipt { box-sizing: border-box; max-width: 100%; margin: 0 auto; padding: 3mm; color: #111; overflow-wrap: anywhere; font-size: .82rem; }
+.hardware-receipt--58 { width: 58mm; }
+.hardware-receipt--80 { width: 80mm; }
+.hardware-receipt--a4 { width: 190mm; }
+.hardware-receipt h3, .hardware-receipt p { margin: 3px 0; }
+.hardware-receipt ul { list-style: none; padding: 0; margin: 8px 0; }
+.hardware-receipt li { display: grid; gap: 3px; padding: 5px 0; border-bottom: 1px solid #ddd; }
+.hardware-receipt dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+.hardware-receipt dd { margin: 0; font-weight: 700; }
+@media screen and (max-width: 650px) {
+  .hardware-heading, .hardware-preview-toolbar { align-items: flex-start; flex-direction: column; }
+  .hardware-page, .hardware-panel, .hardware-panel label { grid-template-columns: minmax(0, 1fr); }
+  .hardware-page { overflow-wrap: anywhere; }
+  .hardware-panel :is(input, select, button) { box-sizing: border-box; min-width: 0; max-width: 100%; }
+  .hardware-panel button { white-space: normal; }
+}
+@media print {
+  @page { margin: 2mm; }
+  body:has(.hardware-receipt) :is(.sidebar,.navbar,.sidebar-scrim) { display: none; }
+  body:has(.hardware-receipt) :is(.main-area,.page-content,.hardware-page,.hardware-print-panel) { display: block; margin: 0; padding: 0; border: 0; }
+  .hardware-page > :not(.hardware-print-panel), .hardware-print-panel > :not(.hardware-receipt) { display: none; }
+  .hardware-receipt { margin: 0; padding: 1mm; }
+}

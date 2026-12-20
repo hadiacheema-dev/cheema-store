@@ -1,0 +1,14 @@
+.employee-login.portal-login { --portal-accent:#1f6fb5; background:#17232f; color:#17342d; }
+.employee-login.portal-owner { --portal-accent:#1f6fb5; background:#17232f; color:#172d45; }
+.portal-login .employee-form { background:#fff; border:0; border-top:7px solid var(--portal-accent); border-radius:16px; padding:30px; box-shadow:0 18px 55px #0003; margin:0; }
+.portal-login h1 { font-size:24px; line-height:1.4; margin:18px 0 4px; }
+.portal-login h2 { color:var(--portal-accent); font-size:27px; margin:22px 0; }
+.portal-login h2 small { display:block; font-size:21px; margin-top:6px; }
+.portal-login label { font-weight:600; }
+.portal-login input { min-height:48px; width:100%; border:1px solid #aebdb8; background:#fff; color:#132c27; }
+.portal-login .primary-btn { background:var(--portal-accent); width:100%; min-height:48px; }
+@media(max-width:480px){.portal-login .employee-form{padding:22px;}.portal-login h1{font-size:21px;}}
+.portal-choice { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0; }
+.portal-choice a { padding:12px; text-align:center; font-size:20px; font-weight:700; color:#1f4c74; background:#fff; border:2px solid #c6d4e0; border-radius:12px; }
+.portal-choice a small { display:block; font-size:16px; font-weight:400; }
+.portal-choice a[aria-current] { background:#1f6fb5; border-color:#1f6fb5; color:#fff; }

@@ -1,0 +1,23 @@
+[Unit]
+Description=Check whether a verified encrypted Cheema central backup is due
+After=cheema-central.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/test -s ${UTILITY_SYNC_CENTRAL_DB}
+LimitCORE=0
+LogNamespace=cheema
+User=cheema
+Group=cheema
+WorkingDirectory=/opt/cheema/current/backend
+EnvironmentFile=/etc/cheema/central.env
+LoadCredential=backup-wrap:/etc/cheema/credentials/backup-wrap
+ExecStart=/opt/cheema/current/venv/bin/python -B central_backup_job.py
+StateDirectory=cheema
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Add an exact ReadWritePaths= override for an approved secondary mount.

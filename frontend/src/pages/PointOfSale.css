@@ -1,0 +1,59 @@
+.pos-page { max-width: 1500px; margin-inline: auto; }
+.pos-page h1 small, .pos-page h2 small { color: #526774; font-size: .65em; margin-inline-start: 6px; }
+.pos-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 9px; }
+.pos-toolbar label, .pos-payment label { display: grid; gap: 5px; font-weight: 700; }
+.pos-toolbar input, .pos-toolbar select, .pos-payment input, .pos-payment select {
+  border: 1px solid #bdcdca; border-radius: 7px; min-height: 43px; padding: 7px;
+  color: #142437; background: #fff; font-size: .95rem; max-width: 100%;
+}
+.pos-page button { min-height: 46px; min-width: 46px; white-space: normal; font-size: 1rem; }
+.pos-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); gap: 14px; }
+.pos-workspace > * { min-width: 0; }
+.pos-payment { display: flex; flex-direction: column; gap: 12px; align-self: start; }
+.pos-payment h2, .pos-payment p { margin: 0; }
+.pos-payment p strong { display: block; font-size: 1.5rem; color: #145b47; }
+.pos-cart-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; border-bottom: 1px solid #e2e8f0; padding: 9px 0; }
+.pos-cart-row small { display: block; margin-top: 3px; }
+.pos-cart-row > .pos-toolbar { grid-column: 1 / -1; grid-row: 2; }
+.pos-cart-row input { width: 76px; }
+.pos-results { padding: 0; margin: 9px 0; list-style: none; display: grid; gap: 4px; }
+.pos-results button { width: 100%; text-align: start; }
+.pos-results button span { display: block; color: #526774; }
+.pos-inventory-link { display: inline-block; margin-top: 12px; }
+.pos-receipt-panel { margin-bottom: 15px; padding: 12px; border: 1px solid #e2e8f0; background: white; }
+.pos-receipt { box-sizing: border-box; max-width: 100%; margin: 12px auto 0; padding: 3mm; border: 1px solid #e2e8f0; color: #111; overflow-wrap: anywhere; font-size: .82rem; }
+.pos-receipt--58 { width: 58mm; }
+.pos-receipt--80 { width: 80mm; }
+.pos-receipt--a4 { width: 190mm; }
+.pos-receipt h2, .pos-receipt p { margin: 3px 0; }
+.pos-receipt ul { list-style: none; margin: 8px 0; padding: 0; }
+.pos-receipt li { display: grid; gap: 3px; padding: 5px 0; border-bottom: 1px solid #ddd; }
+.pos-receipt dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.pos-receipt dd { margin: 0; font-weight: 700; }
+.pos-receipt li, .pos-receipt dl { break-inside: avoid; }
+@media (max-width: 850px) { .pos-workspace { grid-template-columns: minmax(0,1fr); } }
+@media print {
+  @page { margin: 2mm; }
+  body { background: white; }
+  body:has(.pos-receipt) :is(.sidebar,.navbar,.sidebar-scrim),
+  .pos-page > :not(.pos-receipt-panel), .pos-receipt-panel > :not(.pos-receipt) { display: none; }
+  body:has(.pos-receipt) :is(.main-area,.page-content,.pos-receipt-panel) { display: block; margin: 0; padding: 0; border: 0; }
+  .pos-receipt { margin: 0; border: 0; padding: 1mm; }
+}
+
+.payment-management { display: grid; gap: 1rem; }
+.payment-management small { color: #34596a; }
+.payment-management input:not([type="checkbox"]), .payment-management select,
+.payment-allocations input, .payment-allocations select { min-height: 2.6rem; width: 100%; }
+.payment-management label, .payment-allocation label { display: grid; gap: .3rem; }
+.payment-allocations { display: grid; gap: .75rem; margin: .5rem 0; padding: .75rem; min-width: 0; border: 1px solid #cbd5e1; }
+.payment-allocation, .payment-summary { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.payment-allocation { align-items: end; }
+.payment-allocation + .payment-allocation, .payment-record { border-top: 1px solid #cbd5e1; padding-top: .75rem; margin-top: .75rem; }
+.payment-summary dd { margin: .2rem 0; font-weight: 700; }
+.payment-review { display: grid; gap: .65rem; margin: .6rem 0; }
+.payment-review label:has(input[type="checkbox"]) { display: flex; align-items: center; }
+.payment-accounts li { margin: .5rem 0; }
+.payment-accounts button { margin-inline-start: .5rem; }
+.held-invoice-actions { background: #fef3c7; color: #78350f; padding: .8rem; margin: .75rem 0; border-radius: .4rem; }
+.receipt-allocation { display: contents; }
