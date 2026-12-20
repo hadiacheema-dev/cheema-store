@@ -75,7 +75,7 @@
 
 @media (max-width:1000px) { .sale-grid { grid-template-columns:minmax(0,1fr); } .sale-bill { position:static; max-height:none; overflow:visible; } }
 @media (max-width:800px) {
-  .sale-items { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:46vh; overflow:auto; }
+  .sale-items { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:max-content; max-height:46vh; overflow:auto; }
   .sale-foot { bottom:78px; }
   .sale-find .chips { flex-wrap:nowrap; overflow-x:auto; }
   .sale-find .chips button { flex:none; }
