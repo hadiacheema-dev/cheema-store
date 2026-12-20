@@ -9,13 +9,12 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from sample import PAKISTAN, unpack
+from sample import next_reset, unpack
 
 PORT = os.environ.get("PORT", "10000")
 PUBLIC = os.environ.get("DEMO_PUBLIC") == "1"
@@ -28,13 +27,6 @@ settings = {**os.environ, "UTILITY_STORE_DB_PATH": str(store), "UTILITY_BACKUP_C
             # The host's own front door adds the visitor's address and says whether the connection was secure.
             "FORWARDED_ALLOW_IPS": "*" if PUBLIC else "127.0.0.1",
             "UTILITY_STORE_WEB_ORIGINS": ADDRESS, "DEMO_HOSTS": f"{urlsplit(ADDRESS).hostname},127.0.0.1,localhost" if ADDRESS else "*"}
-
-
-def next_reset():
-    """Just after the time of the sample's last sale, so its last day can count as today."""
-    now = datetime.now(PAKISTAN)
-    at = now.replace(hour=14, minute=10, second=0, microsecond=0)
-    return (at if at > now else at + timedelta(days=1)).timestamp()
 
 
 def stop(*_):

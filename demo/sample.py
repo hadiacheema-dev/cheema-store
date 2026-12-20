@@ -28,6 +28,13 @@ def last_sale(packed=PACKED):
     return datetime.fromisoformat(newest).replace(tzinfo=timezone.utc).astimezone(PAKISTAN)
 
 
+def next_reset():
+    """Just after the time of the sample's last sale, so its last day can count as today."""
+    now = datetime.now(PAKISTAN)
+    at = now.replace(hour=14, minute=10, second=0, microsecond=0)
+    return (at if at > now else at + timedelta(days=1)).timestamp()
+
+
 def unpack(target, now=None, packed=PACKED):
     """Write a fresh store to target. Its last trading day becomes today, or yesterday when that time has not come yet."""
     now = (now or datetime.now(PAKISTAN)).astimezone(PAKISTAN)

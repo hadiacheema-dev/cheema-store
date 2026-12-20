@@ -20,6 +20,7 @@ spec = importlib.util.spec_from_file_location("store_pages", ROOT / "windows" / 
 pages = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pages)
 
+PUBLIC = os.environ.get("DEMO_PUBLIC") == "1"   # served by a web host over https
 BODY_LIMIT = 16 * 1024                       # enough for any form, too small for files
 PER_MINUTE = {"GET": 240, "WRITE": 60}       # for each visitor
 EVERYONE = 1500                              # for all visitors together
@@ -66,9 +67,15 @@ class VisitorLimits:
                            + [(name.lower().encode(), value.encode()) for name, value in HEADERS.items()]}
             await send(message)
 
-        # A request from this site's own pages names the same address twice. Any other website is still refused.
+        if PUBLIC:
+            # Web hosts turn http visitors to https, but some then pass the request on as plain http.
+            # Sign-in cookies are marked secure, so a browser never sends them over plain http.
+            scope = {**scope, "scheme": "https"}
+        # Browsers say when a request comes from this site's own pages, and a page cannot fake it.
+        # Older ones name the same address twice. Any other website is still refused.
         sent = dict(scope["headers"])
-        if sent.get(b"origin") == b"https://" + sent.get(b"host", b"") and scope["scheme"] == "https":
+        same = sent.get(b"sec-fetch-site")
+        if same == b"same-origin" or (same is None and sent.get(b"origin") == scope["scheme"].encode() + b"://" + sent.get(b"host", b"")):
             scope = {**scope, "headers": [item for item in scope["headers"] if item[0] != b"origin"]}
 
         path, writing = scope["path"].rstrip("/"), scope["method"] not in ("GET", "HEAD", "OPTIONS")
@@ -112,4 +119,4 @@ def website(frontend, hosts):
     return app
 
 
-application = website(ROOT / "frontend" / "dist", os.environ["DEMO_HOSTS"].split(","))
+application = website(Path(os.environ.get("DEMO_SCREENS") or ROOT / "frontend" / "dist"), os.environ["DEMO_HOSTS"].split(","))

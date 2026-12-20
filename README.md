@@ -55,6 +55,8 @@ Voice help needs Chrome or Edge with the microphone allowed. The browser may sen
 
 `Dockerfile` and `render.yaml` put the sample store on the web as one site. Visitors press **Try as owner** or **Try as staff**, with no password. The sample records start again every day and whenever the site wakes up, and their dates move so the shop always looks open today. Passwords, staff accounts, backups and file uploads are switched off there.
 
+On PythonAnywhere, which has no Docker, `demo/wsgi_app.py` runs the same site and `demo/screens` holds the built screens. After changing the screens, build them and copy `frontend/dist` over `demo/screens`.
+
 To try it on your own computer, build the screens once with `npm run build -- --mode windows` inside `frontend`, then run `backend/venv/Scripts/python demo/online.py` and open http://127.0.0.1:10000.
 
 ## Tests
